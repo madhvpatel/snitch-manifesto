@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snitch — Company Manifest</title>
+  <meta name="description" content="Snitch is evidence infrastructure for music-rights operations: turning live field observations into cryptographically bound, auditable, human-governed case pipelines." />
+  <meta property="og:title" content="Snitch — Company Manifest" />
+  <meta property="og:description" content="Evidence infrastructure for music-rights operations. Authoritative, precise, and custody-first." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090a;
+      --panel: #0f1011;
+      --surface: #151618;
+      --text-primary: #f7f8f8;
+      --text-secondary: #d0d6e0;
+      --text-tertiary: #8a8f98;
+      --text-muted: #62666d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #34d399;
+      --accent-dim: rgba(52, 211, 153, 0.12);
+      --amber: #f59e0b;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv01", "ss03";
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.65;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--text-secondary);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text-primary);
+      color: var(--bg);
+      padding: 10px 16px;
+      font-weight: 600;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-color: var(--text-primary);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top Institutional Header Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 9, 10, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .print-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .print-btn:hover {
+      background: #1f2124;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Layout */
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* Left Rail TOC */
+    .toc {
+      position: sticky;
+      top: 76px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .toc a:hover {
+      color: var(--text-primary);
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .toc-meta {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Main Document */
+    main {
+      min-width: 0;
+      max-width: 72ch;
+    }
+
+    .doc-header {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(30px, 4.5vw, 44px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .lead-statement {
+      margin: 0;
+      padding: 18px 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .lead-statement strong {
+      color: #ffffff;
+    }
+
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    h3 {
+      margin: 26px 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul, ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      color: var(--text-primary);
+    }
+
+    /* Principle Cards */
+    .principles {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .principle-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+    }
+
+    .principle-card-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .principle-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      min-width: 28px;
+    }
+
+    .principle-card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .principle-card p:last-child,
+    .principle-card ul:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Surface Grid */
+    .surface-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .surface-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .surface-route {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .surface-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .surface-desc {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Anti-Manifesto */
+    .anti-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .anti-list li {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .anti-mark {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Stakeholder Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      background: var(--surface);
+      font-weight: 500;
+    }
+
+    td:first-child {
+      color: var(--text-primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Closing Box */
+    .closing-box {
+      padding: 22px 24px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      margin-top: 20px;
+    }
+
+    .closing-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 32px;
+      }
+      .toc {
+        position: static;
+        padding: 14px 16px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+      }
+      .surface-grid {
+        grid-template-columns: 1fr;
+      }
+      td:first-child {
+        white-space: normal;
+      }
+    }
+
+    @media print {
+      .topbar, .toc, .print-btn { display: none !important; }
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .shell {
+        display: block;
+        padding: 0;
+        max-width: 100%;
+      }
+      main { max-width: 100%; }
+      h1, h2, h3, strong, td:first-child { color: #000000 !important; }
+      .lead-statement, .principle-card, .surface-item, .anti-list li, .table-wrap, .closing-box {
+        background: #ffffff !important;
+        border-color: #d1d5db !important;
+        color: #111827 !important;
+        break-inside: avoid;
+      }
+      .eyebrow, .principle-num, .surface-route { color: #065f46 !important; }
+      .anti-mark { color: #92400e !important; }
+      code {
+        background: #f3f4f6 !important;
+        border-color: #d1d5db !important;
+        color: #111827 !important;
+      }
+      footer {
+        border-color: #d1d5db !important;
+        color: #4b5563 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to manifest content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span class="brand-title">Snitch — Company Manifest</span>
+      </a>
+      <div class="doc-meta">
+        <span class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Jurisdiction Focus: India (v1)</span>
+        </span>
+        <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="top" class="shell">
+    <nav class="toc" aria-label="Manifest sections">
+      <p class="toc-label">Document Index</p>
+      <ol>
+        <li><a href="#thesis"><span class="toc-num">01</span><span>The Thesis</span></a></li>
+        <li><a href="#principles"><span class="toc-num">02</span><span>Core Principles</span></a></li>
+        <li><a href="#refusals"><span class="toc-num">03</span><span>What Snitch Refuses to Be</span></a></li>
+        <li><a href="#stakeholders"><span class="toc-num">04</span><span>Who We Serve</span></a></li>
+        <li><a href="#standard"><span class="toc-num">05</span><span>The Standard We Build Toward</span></a></li>
+      </ol>
+      <div class="toc-meta">
+        Register: Institutional<br />
+        Contract: Evidence v2<br />
+        Evidentiary Target: BSA 2023 §63
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <header class="doc-header">
+        <p class="eyebrow">Foundational Charter &amp; Operating Premise</p>
+        <h1>Snitch Company Manifest</h1>
+        <p class="lead-statement">
+          <strong>Snitch is evidence infrastructure for music-rights operations.</strong>
+          We exist to turn unstructured field observations of public music playback into cryptographically bound, forensically structured, and human-governed case pipelines—without confusing technical signals for legal truth.
+        </p>
+      </header>
+
+      <section id="thesis" aria-labelledby="heading-thesis">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2 id="heading-thesis">The Thesis</h2>
+        </div>
+        <p>
+          Public venues play copyrighted recorded music commercially every day without appropriate public-performance licenses. Rights holders, labels, and collecting societies know the gap exists at massive scale, yet enforcement has historically been trapped between two broken extremes:
+        </p>
+        <ol>
+          <li><strong>Slow, expensive manual field visits</strong> by dedicated investigators that cannot scale across cities and venues.</li>
+          <li><strong>Unusable, unverified tips</strong>—raw phone clips with no chain of custody, no clock or location integrity, no distinction between a patron's Bluetooth speaker and a venue's PA system, and no structured link to repertoire or licensing records.</li>
+        </ol>
+        <p>
+          Snitch bridges that gap. We turn a 15–20 second live mobile capture into a versioned, auditable <strong>evidence package</strong> and route it through role-isolated operational workflows—so investigators, analysts, authorities, and legal teams act on verified facts and explicit uncertainty rather than guesswork.
+        </p>
+      </section>
+
+      <section id="principles" aria-labelledby="heading-principles">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <h2 id="heading-principles">Core Principles</h2>
+        </div>
+
+        <div class="principles">
+          <article class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-num">I.</span>
+              <h3>Evidence Integrity Outranks Convenience</h3>
+            </div>
+            <p>
+              A clip without provenance is noise. Every live capture is bound at creation to media SHA-256 digests, server-synchronized timing, start/end geolocation, venue context, and an enrolled P-256 device signature—followed by write-once capture facts and monotonic, hash-linked custody events. We expose readiness, failure states, and technical limitations explicitly; we never hide missing controls behind false certainty.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-num">II.</span>
+              <h3>Technical Signals Are Never Legal Truth</h3>
+            </div>
+            <p>
+              Snitch is an operational evidence system, not an automated court or infringement engine. We strictly separate three domains that are routinely conflated:
+            </p>
+            <ul>
+              <li><strong>Recording identity</strong> — which recorded performance may have played.</li>
+              <li><strong>Composition and work rights</strong> — rights in the underlying musical work.</li>
+              <li><strong>Venue licensing</strong> — whether a licensee held valid, in-scope, in-date coverage for the relevant society and territory.</li>
+            </ul>
+            <p>
+              An audio match does not establish ownership; a known venue does not establish license status; an AI summary never manufactures a legal fact. Until governed authoritative data and qualified human/legal review resolve a case, system language remains conservative: <code>candidate</code>, <code>unresolved</code>, <code>not_evaluated</code>, <code>pending_analyst_review</code>, and <code>not actionable</code>.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-num">III.</span>
+              <h3>Field Safety, Restraint, and Bystander Privacy</h3>
+            </div>
+            <p>
+              Snitch is built for live, often low-light venue environments under time pressure. We design for short, deliberate, one-handed captures with zero gallery-upload bypasses—and zero encouragement of confrontation, staging, harassment, or risky positioning. Bystander privacy and consent are core engineering constraints: review mitigations operate on derived proxies while preserving sealed originals under strict access, retention, and hold governance.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-num">IV.</span>
+              <h3>Multi-Signal Rigor Over Single-Gate Shortcuts</h3>
+            </div>
+            <p>
+              Determining whether music came from a venue PA system or a personal device cannot rest on a single heuristic. We combine independent acoustic, spectral, room-reverb, dynamic, and visual/radio corroboration layers, and we quarantine contributor declarations as routing hints—never promoting unverified claims into verdicts.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-num">V.</span>
+              <h3>Aligned Incentives, Not Noise Farming</h3>
+            </div>
+            <p>
+              Crowdsourced reporting fails when contributors are paid for volume. In our invite-only contributor model, rewards are staged, held by default, and gated on verifiable proof quality, primary case-window contribution, and confirmed <code>unlicensed</code> or <code>expired</code> venue status—with downstream realization tied to actual licensing or settlement outcomes rather than raw upload counts.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-num">VI.</span>
+              <h3>Institutional Clarity and Role Isolation</h3>
+            </div>
+            <p>
+              Every stakeholder sees only the surface, data, and controls appropriate to their mandate:
+            </p>
+            <div class="surface-grid">
+              <div class="surface-item">
+                <div class="surface-route">/capture · Mobile App</div>
+                <div class="surface-title">Field Capture</div>
+                <p class="surface-desc">Safe, low-friction, cryptographically signed live evidence collection.</p>
+              </div>
+              <div class="surface-item">
+                <div class="surface-route">/portal</div>
+                <div class="surface-title">Rights-Holder Portal</div>
+                <p class="surface-desc">Org-scoped review queues, tariff-anchored recoverable-value planning, dispositioning, and case-packet export.</p>
+              </div>
+              <div class="surface-item">
+                <div class="surface-route">/authority</div>
+                <div class="surface-title">Authority Console</div>
+                <p class="surface-desc">Coordinate-led, quality-scored triage so enforcement capacity targets the strongest cases first.</p>
+              </div>
+              <div class="surface-item">
+                <div class="surface-route">/admin</div>
+                <div class="surface-title">Platform Admin</div>
+                <p class="surface-desc">Dependency health, abuse prevention, governed data imports, and ledger oversight.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="refusals" aria-labelledby="heading-refusals">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <h2 id="heading-refusals">What Snitch Refuses to Be</h2>
+        </div>
+        <ul class="anti-list">
+          <li>
+            <span class="anti-mark" aria-hidden="true">NO</span>
+            <div><strong>Not a social camera or creator app:</strong> No entertainment cues, decorative motion, or engagement loops.</div>
+          </li>
+          <li>
+            <span class="anti-mark" aria-hidden="true">NO</span>
+            <div><strong>Not a gamified surveillance tool:</strong> No celebratory treatment of covert capture, no unchecked contributor incentives, and no attendee profiling.</div>
+          </li>
+          <li>
+            <span class="anti-mark" aria-hidden="true">NO</span>
+            <div><strong>Not casual SaaS:</strong> Our aesthetic and behavior reflect legal and enforcement infrastructure—calm under pressure, high-contrast, accessible (WCAG AA), and unambiguous.</div>
+          </li>
+          <li>
+            <span class="anti-mark" aria-hidden="true">NO</span>
+            <div><strong>Not a black-box verdict machine:</strong> Every score, derivation, and AI-assisted observation retains its provenance, model/provider boundary, and limitations.</div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="stakeholders" aria-labelledby="heading-stakeholders">
+        <div class="section-head">
+          <span class="section-index">04</span>
+          <h2 id="heading-stakeholders">Who We Serve</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Stakeholder</th>
+                <th scope="col">What Snitch Delivers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Field Contributors &amp; Investigators</td>
+                <td>A safe, bounded, reliable capture flow that works under poor connectivity without confrontation.</td>
+              </tr>
+              <tr>
+                <td>Rights Holders &amp; Collecting Societies</td>
+                <td>Pre-triaged, custody-backed case packets mapped to repertoire, tariffs, and society-aware license gaps.</td>
+              </tr>
+              <tr>
+                <td>Authorities &amp; Enforcement Teams</td>
+                <td>A comparable, coordinate-clustered queue ranked by explicit evidence quality rather than anecdotes.</td>
+              </tr>
+              <tr>
+                <td>Legal Counsel &amp; Compliance</td>
+                <td>Transparent technical provenance, immutable custody trails, and structured facts designed around jurisdictional evidentiary rigor—starting with India (BSA 2023 §63 planning assumptions).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="standard" aria-labelledby="heading-standard">
+        <div class="section-head">
+          <span class="section-index">05</span>
+          <h2 id="heading-standard">The Standard We Build Toward</h2>
+        </div>
+        <p>
+          Snitch starts in <strong>India</strong>, building the technical and governance foundation required for institutional trust:
+        </p>
+        <ul>
+          <li><strong>Custody-first architecture</strong> migrating cleanly from pilot workflows to fail-closed PostgreSQL, durable queues, private object storage, and native mobile reliability.</li>
+          <li><strong>Society-aware rights resolution</strong> across sound recording and composition layers without collapsing legal boundaries.</li>
+          <li><strong>Continuous verification</strong> against ground-truth field fixtures, ablation suites, and strict evidence-contract gates.</li>
+        </ul>
+        <div class="closing-box">
+          <p>
+            Our measure of success is never the raw volume of clips uploaded. It is the <strong>integrity of every captured byte, the precision of every triaged lead, the safety of every operator, and the speed with which rightful value is recovered.</strong>
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>SNITCH · EVIDENCE INFRASTRUCTURE FOR MUSIC-RIGHTS OPERATIONS</span>
+    <span>PUBLISHED MANIFEST · INDIA-FIRST OPERATIONAL CHARTER</span>
+  </footer>
+</body>
+</html>
