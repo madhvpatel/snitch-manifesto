@@ -1,4 +1,4 @@
-# Snitch — Company Manifest
+# Snitch — Company Manifesto
 
 > **Snitch is evidence infrastructure for music-rights operations.**
 > We exist to turn unstructured field observations of public music playback into cryptographically bound, forensically structured, and human-governed case pipelines—without confusing technical signals for legal truth.
